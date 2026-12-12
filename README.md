@@ -21,6 +21,7 @@ Tecnologias que apliquei nos projetos web e no desenvolvimento do Aracaju City:
 | Animações e ferramentas | GSAP, ScrollTrigger, ScrollSmoother, SplitText e Vite |
 | Ambiente e validação | Docker, testes funcionais, testes de concorrência e testes EditMode com NUnit |
 | Desenvolvimento de jogos | Unity, C#, jogos 2D, UI Toolkit e persistência JSON — Aracaju City |
+| Back-end e testes | Java, Spring Boot, NestJS, Python, FastAPI, PostgreSQL, JUnit, Testcontainers, GitHub Actions |
 | Construção de produtos | Análise de requisitos, prototipagem, design de interfaces e regras de negócio |
 
 Também estudo **C, Python e lógica de programação** nos meus repositórios acadêmicos.
@@ -54,6 +55,40 @@ Site para apresentar serviços digitais, processo de trabalho e projetos.
 - Portfólio com o Flávia Salgados como projeto desenvolvido e os demais exemplos identificados como conceitos demonstrativos.
 
 **Status:** preparado para publicação na Vercel. Hospedagem e envio externo do formulário ainda dependem de configuração e validação; o código não está disponibilizado publicamente.
+
+### pix-ledger-api — API de Transferências Estilo Pix
+
+API REST de transferências instantâneas inspirada no Pix, focada nos problemas reais de sistemas de pagamento.
+
+**Tecnologias:** Java 21 · Spring Boot · Spring Security · PostgreSQL · Flyway · JUnit 5 · Testcontainers · Docker
+
+- Chave de idempotência e restrição única no banco: uma requisição repetida não gera uma segunda transferência.
+- Trava pessimista em ordem fixa: transferências simultâneas não deixam saldo negativo nem causam deadlock.
+- Razão contábil de partidas dobradas, limite noturno do Pix e autenticação JWT.
+
+**Status:** código público em [pix-ledger-api](https://github.com/Murilo69x/pix-ledger-api), com 65 testes automatizados e integração contínua.
+
+### agendai — Agendamento Online Full-Stack
+
+Sistema de agendamento para pequenos negócios, com página pública de reserva e painel do profissional.
+
+**Tecnologias:** TypeScript · NestJS · Prisma · PostgreSQL · React · Tailwind CSS · Docker
+
+- Restrição de exclusão do PostgreSQL impede dois agendamentos no mesmo horário, mesmo com acessos simultâneos.
+- Horários livres calculados com fuso horário, intervalos e antecedência mínima.
+
+**Status:** código público em [agendai](https://github.com/Murilo69x/agendai), com testes na API e no front-end.
+
+### vaga-match — Análise de Currículo e Vaga com IA
+
+Ferramenta que compara um currículo com uma vaga de tecnologia e aponta o que falta.
+
+**Tecnologias:** Python · FastAPI · Pydantic · Claude API · pytest · Docker
+
+- Separa requisitos obrigatórios de diferenciais e mostra os termos da vaga que não aparecem no currículo.
+- IA opcional com resposta validada; se a IA falhar, a análise continua funcionando sem ela.
+
+**Status:** código público em [vaga-match](https://github.com/Murilo69x/vaga-match), com 109 testes automatizados.
 
 ## Estudos em C e Python
 
